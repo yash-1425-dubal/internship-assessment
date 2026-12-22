@@ -87,7 +87,17 @@ Automated validation tests can be run with `npm test`. The MongoDB-backed browse
 
 ## Code0 usage notes
 
-The assessment email asks candidates to use the Code0 VS Code extension and document 3–5 activities, including what was independently verified and the outcome. This project was prepared in this coding session; do not claim Code0 was used for these changes. If you continue development with Code0, keep a truthful record of each prompt/workflow, what you checked yourself, and the resulting change before submitting.
+The original Taskline implementation was completed before the CodeZero review below; that review did not make code changes. The assessment asks for 3–5 CodeZero activities. Only one activity is recorded so far.
+
+### Activity 1 — Tracing React task creation flow
+
+- **Date:** December 22, 2026
+- **Prompt:** “Tracing React task creation flow”
+- **CodeZero helped by:** Describing the path from the New task button and `TaskDialog` in `src/App.jsx`, through the `POST /api/tasks` route in `server/index.js`, to `validateTaskInput` and `Task.create`. It also summarized the validation layers in the form, API validator, and Mongoose model.
+- **CodeZero-reported outcome:** It read four files and made no code changes.
+- **Separate verification:** The flow and validation details were cross-checked against `src/App.jsx`, `server/index.js`, `server/taskValidation.js`, and `server/models/Task.js`. `npm test` passed all 5 tests. This verification was performed separately in the coding session; personally review the code and test results before submitting.
+
+Record only additional CodeZero activities that were actually performed, along with their prompts, what CodeZero contributed, your own verification, and the outcome.
 
 ## Deployment and submission
 
