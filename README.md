@@ -87,7 +87,7 @@ Automated validation tests can be run with `npm test`. The MongoDB-backed browse
 
 ## Code0 usage notes
 
-The original Taskline implementation was completed before the CodeZero reviews below; none of these reviews made code changes. The assessment asks for 3–5 CodeZero activities. Three activities are recorded so far.
+The original Taskline implementation was completed before the CodeZero reviews below; none of these reviews made code changes. The assessment asks for 3–5 CodeZero activities. Four activities are recorded so far.
 
 ### Activity 1 — Tracing React task creation flow
 
@@ -112,6 +112,14 @@ The original Taskline implementation was completed before the CodeZero reviews b
 - **CodeZero helped by:** Tracing API errors through the shared request helper and the UI's load, save, status, and delete flows. It identified that a failed initial load can show both the error banner and the “A fresh start” empty state, which could imply there are no tasks when loading actually failed.
 - **CodeZero-reported outcome:** `npm run lint` and `npm run build` passed; no code was changed.
 - **Separate verification:** The initial-load catch sets the error and ends loading while the task list remains empty; the render logic shows the error banner and then the empty state when there are no visible tasks. I reran `npm run lint` and `npm run build`; both passed. This was a source-level verification performed separately in the coding session; personally review the UI behavior before submitting.
+
+### Activity 4 — Reviewing task-form keyboard accessibility
+
+- **Date:** December 22, 2026
+- **Prompt title:** “Review task form keyboard accessibility”
+- **CodeZero helped by:** Reviewing the task dialog, form labels, and task controls. It reported missing dialog focus containment and focus restoration, no Escape-to-close behavior, and filter tabs that do not respond to arrow keys. It also reported that the fields and task controls have accessible names and can be reached and activated by keyboard.
+- **CodeZero-reported outcome:** Chromium review; no code was changed.
+- **Separate verification:** On the live demo, pressing Escape left the dialog open; Tab moved from “Create task” to controls outside the dialog; closing with Cancel left focus on the document body; and ArrowRight did not change the selected filter tab. Source inspection confirmed the dialog's `aria-modal`, title-field autofocus, labels, and absence of Escape/focus-management and arrow-key handlers. The accessibility issues remain unfixed.
 
 Record only additional CodeZero activities that were actually performed, along with their prompts, what CodeZero contributed, your own verification, and the outcome.
 
