@@ -71,13 +71,17 @@ app.use((error, _request, response, _next) => {
 
 if (!process.env.MONGODB_URI) {
   console.error('MONGODB_URI is required. Copy .env.example to .env and configure your MongoDB connection.')
-  process.exitCode = 1
+  if (!process.env.VERCEL) process.exitCode = 1
 } else {
   try {
     await mongoose.connect(process.env.MONGODB_URI)
-    app.listen(port, () => console.log(`Taskline API listening on http://localhost:${port}`))
+    if (!process.env.VERCEL) {
+      app.listen(port, () => console.log(`Taskline API listening on http://localhost:${port}`))
+    }
   } catch (error) {
     console.error('Could not connect to MongoDB:', error.message)
-    process.exitCode = 1
+    if (!process.env.VERCEL) process.exitCode = 1
   }
 }
+
+export default app
