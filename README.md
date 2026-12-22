@@ -87,7 +87,7 @@ Automated validation tests can be run with `npm test`. The MongoDB-backed browse
 
 ## Code0 usage notes
 
-The original Taskline implementation was completed before the CodeZero reviews below; neither review made code changes. The assessment asks for 3–5 CodeZero activities. Two activities are recorded so far.
+The original Taskline implementation was completed before the CodeZero reviews below; none of these reviews made code changes. The assessment asks for 3–5 CodeZero activities. Three activities are recorded so far.
 
 ### Activity 1 — Tracing React task creation flow
 
@@ -104,6 +104,14 @@ The original Taskline implementation was completed before the CodeZero reviews b
 - **CodeZero helped by:** Identifying the title-length boundary as worth checking: 80 characters should be accepted, 81 should be rejected, and this boundary was not covered by the existing tests.
 - **CodeZero-reported outcome:** `npm test` passed all 5 tests; no code was changed.
 - **Separate verification:** `server/taskValidation.test.js` has no title-length boundary test. A direct check of `validateTaskInput` accepted an 80-character title, rejected an 81-character title with the expected message, and accepted 80 characters followed by trailing whitespace after trimming. I reran `npm test`; all 5 tests passed. This verification was performed separately in the coding session; personally review the code and test results before submitting.
+
+### Activity 3 — Tracing API failures in the UI
+
+- **Date:** December 22, 2026
+- **Prompt title:** “Tracing API failures in the UI”
+- **CodeZero helped by:** Tracing API errors through the shared request helper and the UI's load, save, status, and delete flows. It identified that a failed initial load can show both the error banner and the “A fresh start” empty state, which could imply there are no tasks when loading actually failed.
+- **CodeZero-reported outcome:** `npm run lint` and `npm run build` passed; no code was changed.
+- **Separate verification:** The initial-load catch sets the error and ends loading while the task list remains empty; the render logic shows the error banner and then the empty state when there are no visible tasks. I reran `npm run lint` and `npm run build`; both passed. This was a source-level verification performed separately in the coding session; personally review the UI behavior before submitting.
 
 Record only additional CodeZero activities that were actually performed, along with their prompts, what CodeZero contributed, your own verification, and the outcome.
 
