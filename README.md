@@ -91,4 +91,9 @@ The assessment email asks candidates to use the Code0 VS Code extension and docu
 
 ## Deployment and submission
 
-This repository is prepared for local development; it has not been published or deployed. Before sharing it, create a public GitHub repository, deploy the frontend and API with a MongoDB connection configured in the hosting provider's secret environment variables, and add your real repository/demo URLs here and to your submission email. Never put database credentials in source control.
+## Links
+
+- GitHub repository: https://github.com/yash-1425-dubal/internship-assessment
+- Live demo: https://internship-assessment-one.vercel.app
+
+The live application is deployed on Vercel and the production MongoDB URI is stored as a Vercel secret. Never put database credentials in source control.
