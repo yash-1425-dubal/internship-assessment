@@ -87,7 +87,7 @@ Automated validation tests can be run with `npm test`. The MongoDB-backed browse
 
 ## Code0 usage notes
 
-The original Taskline implementation was completed before the CodeZero review below; that review did not make code changes. The assessment asks for 3–5 CodeZero activities. Only one activity is recorded so far.
+The original Taskline implementation was completed before the CodeZero reviews below; neither review made code changes. The assessment asks for 3–5 CodeZero activities. Two activities are recorded so far.
 
 ### Activity 1 — Tracing React task creation flow
 
@@ -96,6 +96,14 @@ The original Taskline implementation was completed before the CodeZero review be
 - **CodeZero helped by:** Describing the path from the New task button and `TaskDialog` in `src/App.jsx`, through the `POST /api/tasks` route in `server/index.js`, to `validateTaskInput` and `Task.create`. It also summarized the validation layers in the form, API validator, and Mongoose model.
 - **CodeZero-reported outcome:** It read four files and made no code changes.
 - **Separate verification:** The flow and validation details were cross-checked against `src/App.jsx`, `server/index.js`, `server/taskValidation.js`, and `server/models/Task.js`. `npm test` passed all 5 tests. This verification was performed separately in the coding session; personally review the code and test results before submitting.
+
+### Activity 2 — Task input validation edge case
+
+- **Date:** December 22, 2026
+- **Prompt title:** “Task input validation edge case”
+- **CodeZero helped by:** Identifying the title-length boundary as worth checking: 80 characters should be accepted, 81 should be rejected, and this boundary was not covered by the existing tests.
+- **CodeZero-reported outcome:** `npm test` passed all 5 tests; no code was changed.
+- **Separate verification:** `server/taskValidation.test.js` has no title-length boundary test. A direct check of `validateTaskInput` accepted an 80-character title, rejected an 81-character title with the expected message, and accepted 80 characters followed by trailing whitespace after trimming. I reran `npm test`; all 5 tests passed. This verification was performed separately in the coding session; personally review the code and test results before submitting.
 
 Record only additional CodeZero activities that were actually performed, along with their prompts, what CodeZero contributed, your own verification, and the outcome.
 
