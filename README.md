@@ -87,7 +87,7 @@ Automated validation tests can be run with `npm test`. The MongoDB-backed browse
 
 ## Code0 usage notes
 
-The original Taskline implementation was completed before the CodeZero reviews below; none of these reviews made code changes. The assessment asks for 3–5 CodeZero activities. Four activities are recorded so far.
+The original Taskline implementation was completed before the CodeZero reviews below; none of these reviews made code changes. The assessment asks for 3–5 CodeZero activities. Five activities are recorded so far.
 
 ### Activity 1 — Tracing React task creation flow
 
@@ -120,6 +120,14 @@ The original Taskline implementation was completed before the CodeZero reviews b
 - **CodeZero helped by:** Reviewing the task dialog, form labels, and task controls. It reported missing dialog focus containment and focus restoration, no Escape-to-close behavior, and filter tabs that do not respond to arrow keys. It also reported that the fields and task controls have accessible names and can be reached and activated by keyboard.
 - **CodeZero-reported outcome:** Chromium review; no code was changed.
 - **Separate verification:** On the live demo, pressing Escape left the dialog open; Tab moved from “Create task” to controls outside the dialog; closing with Cancel left focus on the document body; and ArrowRight did not change the selected filter tab. Source inspection confirmed the dialog's `aria-modal`, title-field autofocus, labels, and absence of Escape/focus-management and arrow-key handlers. The accessibility issues remain unfixed.
+
+### Activity 5 — Verifying deployed API routing
+
+- **Date:** December 22, 2026
+- **Prompt:** “Explain how the deployed frontend routes `/api` requests to the serverless API. Check the relevant configuration and identify a verification step. Don’t change code.”
+- **CodeZero helped by:** Explaining that `vercel.json` rewrites `/api/(.*)` to `/api`, which routes to `api/index.js`; that entry point exports the Express app from `server/index.js`.
+- **CodeZero-reported outcome:** The public `/api/health` check returned HTTP 200 with `{"status":"ok","database":"disconnected"}`. No code was changed.
+- **Separate verification:** I inspected `vercel.json` and `api/index.js` and requested the public health endpoint. It returned HTTP 200 with `{"status":"ok","database":"connected"}` during this separate check, so the database status differed from CodeZero's observation.
 
 Record only additional CodeZero activities that were actually performed, along with their prompts, what CodeZero contributed, your own verification, and the outcome.
 
